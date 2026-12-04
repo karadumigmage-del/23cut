@@ -45,10 +45,12 @@
     /* ================= TOAST NOTIFICATION ================= */
     .toast-container {
       position: fixed;
-      top: 22px;
-      right: 24px;
+      top: 16px;
+      right: 16px;
+      left: 16px;
       display: flex;
       flex-direction: column;
+      align-items: flex-end;
       gap: 10px;
       z-index: 9999;
       pointer-events: none;
@@ -58,8 +60,8 @@
       background: #FFFFFF;
       border-left: 5px solid var(--primary-brown);
       border-radius: 12px;
-      padding: 14px 18px;
-      min-width: 280px;
+      padding: 12px 16px;
+      min-width: 260px;
       max-width: 360px;
       box-shadow: 0 10px 28px rgba(44, 34, 30, 0.18);
       display: flex;
@@ -74,13 +76,13 @@
 
     .toast-content strong {
       display: block;
-      font-size: 13.5px;
+      font-size: 13px;
       color: var(--text-dark);
       margin-bottom: 2px;
     }
 
     .toast-content span {
-      font-size: 12px;
+      font-size: 11.5px;
       color: #6B574E;
       line-height: 1.4;
     }
@@ -95,12 +97,12 @@
       background: #FFF8E7;
       border: 1.5px solid #F59E0B;
       border-radius: 14px;
-      padding: 14px 20px;
-      margin-bottom: 20px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
       display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       box-shadow: var(--shadow-soft);
     }
 
@@ -111,14 +113,14 @@
     .call-banner-text {
       display: flex;
       align-items: center;
-      gap: 12px;
-      font-size: 13.5px;
+      gap: 10px;
+      font-size: 13px;
       color: #78350F;
     }
 
     .pulse-dot {
-      width: 12px;
-      height: 12px;
+      width: 11px;
+      height: 11px;
       border-radius: 50%;
       background-color: #F59E0B;
       box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
@@ -128,18 +130,21 @@
     /* ================= HEADER ================= */
     header {
       background-color: var(--bg-header);
-      height: 105px;
+      height: 100px;
       padding: 0 48px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       position: relative;
       z-index: 20;
     }
 
     .logo-circle {
-      width: 68px;
-      height: 68px;
+      width: 66px;
+      height: 66px;
+      aspect-ratio: 1 / 1;
+      flex-shrink: 0; /* ป้องกันวงกลมโดนบีบเป็นวงรี */
       border-radius: 50%;
       background-color: #FAF6F2;
       border: 2px solid #4A372E;
@@ -162,7 +167,7 @@
       height: 100%;
       object-fit: cover;
       border-radius: 50%;
-      transform: scale(1.25);
+      transform: scale(1.22);
     }
 
     .logo-fallback {
@@ -173,29 +178,31 @@
       align-items: center;
       justify-content: center;
       background-color: #FAF6F2;
-      padding: 6px;
     }
 
     /* Role Switcher Pill */
     .role-switcher {
       background-color: var(--bg-pill-track);
       border: 1px solid #C2B4AA;
-      border-radius: 18px;
-      padding: 6px;
+      border-radius: 16px;
+      padding: 5px;
       display: flex;
-      gap: 6px;
+      align-items: center;
+      gap: 4px;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
     }
 
     .role-btn {
       border: none;
       background: transparent;
-      padding: 10px 26px;
-      border-radius: 13px;
+      padding: 9px 24px;
+      border-radius: 12px;
       font-size: 14px;
       font-weight: 600;
       color: #6B574E;
       cursor: pointer;
+      white-space: nowrap; /* ป้องกันข้อความตัดขึ้นบรรทัดใหม่ */
       transition: all 0.2s ease;
     }
 
@@ -208,11 +215,12 @@
     /* Owner Profile Button & Popover */
     .owner-profile-wrapper {
       position: relative;
+      flex-shrink: 0;
     }
 
     .profile-icon-btn {
-      width: 54px;
-      height: 54px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
       background-color: #F8F3EF;
       border: 1px solid #E5DCD5;
@@ -225,9 +233,9 @@
 
     .profile-popover {
       position: absolute;
-      top: 66px;
+      top: 62px;
       right: 0;
-      width: 240px;
+      width: 230px;
       background: #FFFFFF;
       border: 1px solid #B8A99F;
       border-radius: 16px;
@@ -235,7 +243,7 @@
       box-shadow: var(--shadow-card);
       display: none;
       flex-direction: column;
-      gap: 36px;
+      gap: 28px;
       z-index: 50;
     }
 
@@ -289,7 +297,7 @@
       max-width: 1060px;
       width: 100%;
       margin: 0 auto;
-      padding: 32px 24px 20px;
+      padding: 28px 24px 20px;
       display: flex;
       flex-direction: column;
     }
@@ -309,7 +317,8 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 26px;
+      gap: 12px;
+      margin-bottom: 24px;
     }
 
     .page-title-group h1 {
@@ -317,6 +326,7 @@
       font-weight: 700;
       color: var(--text-dark);
       margin-bottom: 2px;
+      line-height: 1.25;
     }
 
     .page-title-group p {
@@ -329,10 +339,12 @@
       color: #FFFFFF;
       border: none;
       border-radius: 10px;
-      padding: 10px 36px;
+      padding: 10px 32px;
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
       box-shadow: 0 4px 10px rgba(84, 62, 52, 0.25);
       transition: 0.2s;
     }
@@ -500,7 +512,7 @@
       max-width: 720px;
       width: 100%;
       margin: 24px auto;
-      min-height: 440px;
+      min-height: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -537,7 +549,8 @@
       display: flex;
       flex-direction: column;
       gap: 14px;
-      width: 260px;
+      width: 100%;
+      max-width: 260px;
     }
 
     .success-btn-stack button {
@@ -557,7 +570,7 @@
       max-width: 720px;
       width: 100%;
       margin: 24px auto;
-      min-height: 440px;
+      min-height: 420px;
       padding: 36px 42px;
       display: flex;
       flex-direction: column;
@@ -566,14 +579,15 @@
 
     .search-bar-row {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       align-items: center;
       margin-bottom: 18px;
     }
 
     .search-input-wrap {
       position: relative;
-      width: 280px;
+      flex: 1;
+      max-width: 280px;
     }
 
     .search-input-wrap svg {
@@ -596,13 +610,14 @@
 
     .btn-search-outline {
       height: 38px;
-      padding: 0 22px;
+      padding: 0 20px;
       background: #FFFFFF;
       border: 1px solid var(--border-soft);
       border-radius: 8px;
       font-size: 12.5px;
       color: #6B574E;
       cursor: pointer;
+      white-space: nowrap;
       transition: 0.15s;
     }
 
@@ -664,7 +679,8 @@
     }
 
     .login-form-box {
-      width: 320px;
+      width: 100%;
+      max-width: 320px;
       display: flex;
       flex-direction: column;
       gap: 20px;
@@ -765,7 +781,8 @@
     .schedule-controls {
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     .schedule-controls span {
@@ -924,12 +941,91 @@
       margin-top: 8px;
     }
 
+    /* ================= RESPONSIVE TABLET & MOBILE ================= */
     @media (max-width: 820px) {
       header { padding: 0 20px; }
       .white-card { padding: 28px 24px; }
       .booking-grid { grid-template-columns: 1fr; }
       .form-actions-bottom { grid-column: 1; }
       .stats-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    /* ปรับแต่งเฉพาะหน้าจอมือถือให้แถบบนและปุ่มเรียงตัวสวยงามไม่ล้น/ไม่เบี้ยว */
+    @media (max-width: 560px) {
+      header {
+        height: 76px;
+        padding: 0 14px;
+        gap: 8px;
+      }
+
+      .logo-circle {
+        width: 48px;
+        height: 48px;
+        border-width: 1.8px;
+      }
+
+      .role-switcher {
+        padding: 4px;
+        border-radius: 13px;
+        gap: 2px;
+      }
+
+      .role-btn {
+        padding: 7px 12px;
+        font-size: 12px;
+        border-radius: 10px;
+      }
+
+      .profile-icon-btn {
+        width: 42px;
+        height: 42px;
+      }
+
+      main {
+        padding: 20px 16px 16px;
+      }
+
+      .top-banner-row {
+        align-items: flex-start;
+        margin-bottom: 18px;
+      }
+
+      .page-title-group h1 {
+        font-size: 20px;
+      }
+
+      .page-title-group p {
+        font-size: 12.5px;
+      }
+
+      .btn-brown {
+        padding: 9px 16px;
+        font-size: 12px;
+        border-radius: 9px;
+      }
+
+      .white-card {
+        padding: 22px 18px;
+        border-radius: 18px;
+      }
+
+      .check-queue-card {
+        padding: 24px 18px;
+        min-height: 360px;
+      }
+
+      .form-actions-bottom {
+        justify-content: stretch;
+      }
+
+      .form-actions-bottom button {
+        flex: 1;
+        padding: 10px 0;
+      }
+
+      .schedule-panel {
+        padding: 18px 16px;
+      }
     }
   </style>
 </head>
@@ -943,15 +1039,15 @@
     <div class="logo-circle" onclick="goHome()" title="กลับหน้าหลัก 23 cut">
       <img id="shopLogoImg" src="สื่อ.jpg" alt="23cut" onerror="handleLogoFallback(this)" />
       <div id="shopLogoFallback" class="logo-fallback" style="display: none;">
-        <svg viewBox="0 0 120 100" width="54" height="46">
-          <g stroke="#3B251B" stroke-width="3" fill="none" stroke-linecap="round">
+        <svg viewBox="0 0 120 100" width="84%" height="84%">
+          <g stroke="#3B251B" stroke-width="3.2" fill="none" stroke-linecap="round">
             <circle cx="44" cy="22" r="7" />
             <circle cx="44" cy="39" r="7" />
             <path d="M50 24 L86 35" />
             <path d="M50 37 L86 24" />
             <circle cx="63" cy="30" r="2" fill="#3B251B" />
           </g>
-          <text x="60" y="68" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-style="italic" font-size="30" fill="#3B251B" letter-spacing="-1">23cut</text>
+          <text x="60" y="68" text-anchor="middle" font-family="Georgia, serif" font-weight="bold" font-style="italic" font-size="29" fill="#3B251B" letter-spacing="-1">23cut</text>
           <path d="M24 78 Q60 72 94 76 Q65 81 34 81" stroke="#3B251B" stroke-width="2.5" fill="none" stroke-linecap="round" />
           <path d="M38 85 Q60 88 82 84" stroke="#3B251B" stroke-width="2" fill="none" stroke-linecap="round" />
         </svg>
@@ -967,7 +1063,7 @@
     <!-- ไอคอนโปรไฟล์เจ้าของร้าน -->
     <div class="owner-profile-wrapper" id="ownerProfileMenu" style="display: none;">
       <button class="profile-icon-btn" onclick="toggleProfilePopover()" aria-label="โปรไฟล์ร้าน">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#2C221E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C221E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
@@ -997,7 +1093,7 @@
         <div class="pulse-dot"></div>
         <div id="callBannerMsg"></div>
       </div>
-      <button class="btn-brown" style="padding: 7px 18px; font-size: 12px;" onclick="switchView('check')">ดูสถานะคิว</button>
+      <button class="btn-brown" style="padding: 7px 14px; font-size: 12px;" onclick="switchView('check')">ดูสถานะคิว</button>
     </div>
 
     <!-- 1. หน้าจองคิวร้านตัดผม (สำหรับลูกค้า) -->
@@ -1223,7 +1319,6 @@
     let activeModalBookingId = null;
     let bookings = JSON.parse(localStorage.getItem("23cut_bookings") || "[]");
 
-    // ฟังก์ชันแสดง Toast แจ้งเตือน
     function showToast(title, message, type = "default") {
       const container = document.getElementById("toastContainer");
       const toast = document.createElement("div");
@@ -1244,7 +1339,6 @@
       }, 4200);
     }
 
-    // ตรวจสอบคิวที่ถูกเรียกแจ้งเตือนไปยังฝั่งลูกค้า
     function updateCustomerCallBanner() {
       const banner = document.getElementById("customerCallBanner");
       const msgEl = document.getElementById("callBannerMsg");
@@ -1351,7 +1445,6 @@
       } else if (viewName === "owner") {
         roleSwitcher.style.display = "none";
         ownerProfileMenu.style.display = "block";
-        // หากวันนี้ไม่มีคิว แต่มีคิววันอื่นในระบบ ให้เปิดโหมด "ดูทั้งหมด" อัตโนมัติเพื่อให้เจ้าของร้านเห็นยอดและคิวทันที
         const today = getTodayISO();
         const hasToday = bookings.some(b => b.date === today);
         renderOwnerDashboard(!hasToday && bookings.length > 0);
@@ -1459,7 +1552,6 @@
       bookings.push(newBooking);
       saveBookings();
 
-      // ตั้งค่าตัวกรองวันที่ฝั่งเจ้าของร้านให้ตรงกับวันที่ลูกค้าจองล่าสุดด้วย
       document.getElementById("ownerDateFilter").value = bookDate;
 
       document.getElementById("successBookingDetail").innerHTML =
@@ -1561,7 +1653,6 @@
       switchView("login");
     }
 
-    // แสดงผล Dashboard เจ้าของร้าน (ซิงค์ตัวเลขการ์ด 4 ใบให้ตรงกับตารางเสมอ)
     function renderOwnerDashboard(showAll = false) {
       isShowingAllOwner = showAll;
       const filterDate = document.getElementById("ownerDateFilter").value;
@@ -1573,7 +1664,6 @@
         btnViewAll.classList.remove("active-filter");
       }
 
-      // ชุดข้อมูลที่แสดงผลและใช้คำนวณสถิติการ์ดด้านบน
       const targetList = showAll
         ? bookings
         : bookings.filter(b => b.date === filterDate);
