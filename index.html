@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>23 cut - ระบบจองคิวร้านตัดผม</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -32,9 +32,12 @@
       margin: 0;
       padding: 0;
       font-family: 'Prompt', sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
       background-color: var(--bg-page);
       color: var(--text-dark);
       min-height: 100vh;
@@ -61,8 +64,8 @@
       border-left: 5px solid var(--primary-brown);
       border-radius: 12px;
       padding: 12px 16px;
-      min-width: 260px;
-      max-width: 360px;
+      width: 100%;
+      max-width: 350px;
       box-shadow: 0 10px 28px rgba(44, 34, 30, 0.18);
       display: flex;
       align-items: flex-start;
@@ -114,20 +117,21 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 13px;
+      font-size: 12.5px;
       color: #78350F;
+      line-height: 1.4;
     }
 
     .pulse-dot {
-      width: 11px;
-      height: 11px;
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
       background-color: #F59E0B;
       box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.25);
       flex-shrink: 0;
     }
 
-    /* ================= HEADER ================= */
+    /* ================= HEADER (Desktop First) ================= */
     header {
       background-color: var(--bg-header);
       height: 100px;
@@ -135,16 +139,17 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 16px;
       position: relative;
       z-index: 20;
+      width: 100%;
     }
 
     .logo-circle {
       width: 66px;
       height: 66px;
       aspect-ratio: 1 / 1;
-      flex-shrink: 0; /* ป้องกันวงกลมโดนบีบเป็นวงรี */
+      flex-shrink: 0;
       border-radius: 50%;
       background-color: #FAF6F2;
       border: 2px solid #4A372E;
@@ -202,7 +207,7 @@
       font-weight: 600;
       color: #6B574E;
       cursor: pointer;
-      white-space: nowrap; /* ป้องกันข้อความตัดขึ้นบรรทัดใหม่ */
+      white-space: nowrap;
       transition: all 0.2s ease;
     }
 
@@ -233,17 +238,17 @@
 
     .profile-popover {
       position: absolute;
-      top: 62px;
+      top: 60px;
       right: 0;
-      width: 230px;
+      width: 220px;
       background: #FFFFFF;
       border: 1px solid #B8A99F;
       border-radius: 16px;
-      padding: 18px;
+      padding: 16px;
       box-shadow: var(--shadow-card);
       display: none;
       flex-direction: column;
-      gap: 28px;
+      gap: 24px;
       z-index: 50;
     }
 
@@ -254,16 +259,15 @@
     .popover-user {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
     }
 
     .popover-avatar {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: #F8F3EF;
       border: 1px solid #E2D8D0;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -271,7 +275,7 @@
 
     .popover-user span {
       font-weight: 700;
-      font-size: 15px;
+      font-size: 14.5px;
       color: var(--text-dark);
     }
 
@@ -284,11 +288,6 @@
       font-size: 12px;
       color: #5C473E;
       cursor: pointer;
-      transition: 0.2s;
-    }
-
-    .btn-logout:hover {
-      background: #F7F2EE;
     }
 
     /* ================= MAIN CONTAINER ================= */
@@ -618,12 +617,6 @@
       color: #6B574E;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.15s;
-    }
-
-    .btn-search-outline:hover {
-      background-color: #FAF6F3;
-      border-color: var(--primary-brown);
     }
 
     .result-label {
@@ -808,7 +801,6 @@
       font-size: 12px;
       color: #5C473E;
       cursor: pointer;
-      transition: 0.15s;
     }
 
     .btn-view-all.active-filter {
@@ -887,17 +879,12 @@
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
-      transition: 0.15s;
     }
 
     .btn-verify { background: #876B5E; color: #fff; }
-    .btn-verify:hover { background: #73594D; }
     .btn-call { background: #D97706; color: #fff; }
-    .btn-call:hover { background: #B45309; }
     .btn-complete { background: #1E7E34; color: #fff; }
-    .btn-complete:hover { background: #166527; }
     .btn-del { background: #DC3545; color: #fff; }
-    .btn-del:hover { background: #B02A37; }
 
     /* ================= FOOTER ================= */
     footer {
@@ -941,39 +928,58 @@
       margin-top: 8px;
     }
 
-    /* ================= RESPONSIVE TABLET & MOBILE ================= */
-    @media (max-width: 820px) {
-      header { padding: 0 20px; }
-      .white-card { padding: 28px 24px; }
-      .booking-grid { grid-template-columns: 1fr; }
-      .form-actions-bottom { grid-column: 1; }
-      .stats-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    /* =================================================================
+       RESPONSIVE BREAKPOINTS (เรียงจากจอใหญ่ลงจอเล็กเพื่อไม่ให้ทับซ้อน)
+       ================================================================= */
+
+    /* 1. แท็บเล็ต / จอเล็กกว่า 840px */
+    @media screen and (max-width: 840px) {
+      header {
+        padding: 0 24px;
+      }
+      .white-card {
+        padding: 30px 26px;
+      }
+      .booking-grid {
+        grid-template-columns: 1fr;
+      }
+      .form-actions-bottom {
+        grid-column: 1;
+      }
+      .stats-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
-    /* ปรับแต่งเฉพาะหน้าจอมือถือให้แถบบนและปุ่มเรียงตัวสวยงามไม่ล้น/ไม่เบี้ยว */
-    @media (max-width: 560px) {
+    /* 2. มือถือทั่วไป (iPhone 12/13/14/15, Samsung Galaxy, Oppo, Vivo: 360px - 600px) */
+    @media screen and (max-width: 600px) {
       header {
-        height: 76px;
-        padding: 0 14px;
-        gap: 8px;
+        height: 74px;
+        padding: 0 16px;
+        justify-content: space-between;
+        gap: 12px;
       }
 
       .logo-circle {
-        width: 48px;
-        height: 48px;
-        border-width: 1.8px;
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
+        border-width: 1.5px;
       }
 
       .role-switcher {
-        padding: 4px;
-        border-radius: 13px;
+        padding: 3px;
+        border-radius: 12px;
         gap: 2px;
       }
 
       .role-btn {
-        padding: 7px 12px;
-        font-size: 12px;
-        border-radius: 10px;
+        padding: 6px 12px;
+        font-size: 11.5px;
+        border-radius: 9px;
+        line-height: 1.2;
+        white-space: nowrap;
       }
 
       .profile-icon-btn {
@@ -986,22 +992,27 @@
       }
 
       .top-banner-row {
-        align-items: flex-start;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
         margin-bottom: 18px;
       }
 
       .page-title-group h1 {
-        font-size: 20px;
+        font-size: 19px;
+        line-height: 1.25;
       }
 
       .page-title-group p {
-        font-size: 12.5px;
+        font-size: 12px;
+        margin-top: 2px;
       }
 
       .btn-brown {
-        padding: 9px 16px;
+        padding: 8px 14px;
         font-size: 12px;
         border-radius: 9px;
+        white-space: nowrap;
       }
 
       .white-card {
@@ -1023,8 +1034,60 @@
         padding: 10px 0;
       }
 
+      .stats-grid-4 {
+        gap: 10px;
+      }
+
+      .stat-card {
+        padding: 12px 14px;
+        min-height: 82px;
+        gap: 10px;
+      }
+
+      .stat-info span.label {
+        font-size: 10.5px;
+      }
+
+      .stat-info strong.value {
+        font-size: 18px;
+      }
+
       .schedule-panel {
-        padding: 18px 16px;
+        padding: 18px 14px;
+      }
+    }
+
+    /* 3. มือถือจอเล็กพิเศษ (iPhone SE รุ่นเก่า / จอกว้างไม่เกิน 365px) */
+    @media screen and (max-width: 365px) {
+      header {
+        height: 68px;
+        padding: 0 12px;
+        gap: 8px;
+      }
+
+      .logo-circle {
+        width: 40px;
+        height: 40px;
+        min-width: 40px;
+        min-height: 40px;
+      }
+
+      .role-btn {
+        padding: 6px 9px;
+        font-size: 10.5px;
+      }
+
+      .page-title-group h1 {
+        font-size: 17px;
+      }
+
+      .page-title-group p {
+        font-size: 11px;
+      }
+
+      .btn-brown {
+        padding: 7px 11px;
+        font-size: 11px;
       }
     }
   </style>
@@ -1063,7 +1126,7 @@
     <!-- ไอคอนโปรไฟล์เจ้าของร้าน -->
     <div class="owner-profile-wrapper" id="ownerProfileMenu" style="display: none;">
       <button class="profile-icon-btn" onclick="toggleProfilePopover()" aria-label="โปรไฟล์ร้าน">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#2C221E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2C221E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
           <circle cx="12" cy="7" r="4"></circle>
         </svg>
@@ -1072,7 +1135,7 @@
       <div class="profile-popover" id="profilePopover">
         <div class="popover-user">
           <div class="popover-avatar">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2C221E" stroke-width="1.8">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2C221E" stroke-width="1.8">
               <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
               <circle cx="12" cy="7" r="4"></circle>
             </svg>
@@ -1093,7 +1156,7 @@
         <div class="pulse-dot"></div>
         <div id="callBannerMsg"></div>
       </div>
-      <button class="btn-brown" style="padding: 7px 14px; font-size: 12px;" onclick="switchView('check')">ดูสถานะคิว</button>
+      <button class="btn-brown" style="padding: 7px 14px; font-size: 11.5px;" onclick="switchView('check')">ดูสถานะคิว</button>
     </div>
 
     <!-- 1. หน้าจองคิวร้านตัดผม (สำหรับลูกค้า) -->
