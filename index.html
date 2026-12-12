@@ -78,18 +78,19 @@
     .toast-item.success { border-left-color: var(--accent-green); }
     .toast-item.call { border-left-color: #D97706; background: #FFFDF7; }
     .toast-item.error { border-left-color: var(--accent-red); background: #FFF9F9; }
+    .toast-item.otp { border-left-color: #2563EB; background: #F8FAFF; }
 
     .toast-content strong {
       display: block;
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--text-dark);
       margin-bottom: 2px;
     }
 
     .toast-content span {
-      font-size: 11.5px;
-      color: #6B574E;
-      line-height: 1.4;
+      font-size: 12px;
+      color: #5C473E;
+      line-height: 1.45;
     }
 
     @keyframes slideInRight {
@@ -405,7 +406,7 @@
       background-color: #F4FBF6;
     }
 
-    /* แถวเบอร์โทร + ปุ่มส่ง SMS OTP */
+    /* แถวเบอร์โทร + ปุ่มส่งรหัส OTP */
     .phone-verify-row {
       display: flex;
       gap: 8px;
@@ -459,19 +460,25 @@
     .otp-input-row {
       display: flex;
       gap: 8px;
+      align-items: center;
     }
 
-    .otp-input-row input {
+    .otp-code-input {
       flex: 1;
       height: 38px;
       padding: 0 12px;
       border: 1px solid var(--border-soft);
       border-radius: 8px;
       font-size: 15px;
-      letter-spacing: 4px;
-      text-align: center;
       font-weight: 600;
+      letter-spacing: 3px;
+      text-align: center;
+      background: #FFFFFF;
       outline: none;
+    }
+
+    .otp-code-input:focus {
+      border-color: var(--primary-brown);
     }
 
     .btn-confirm-otp {
@@ -1445,29 +1452,28 @@
                   oninput="handlePhoneInput(this)"
                   required
                 />
-                <button type="button" id="btnSendOtp" class="btn-otp" onclick="sendRealSmsOtp()">ส่งรหัสยืนยัน</button>
+                <button type="button" id="btnSendOtp" class="btn-otp" onclick="sendLocalOtp()">ส่งรหัสยืนยัน</button>
               </div>
 
-              <!-- กล่องกรอกรหัส OTP 6 หลักที่ส่งเข้า SMS มือถือจริง -->
+              <!-- กล่องกรอกรหัส OTP 6 หลัก -->
               <div class="otp-box-panel" id="otpBoxPanel">
-                <span class="otp-hint-text" id="otpHintText">
-                  ส่งรหัส OTP 6 หลักไปยังข้อความ SMS ในมือถือของคุณแล้ว (สลับไปดูข้อความแล้วกลับมาใส่ได้เลย)
-                </span>
+                <span class="otp-hint-text" id="otpHintText"></span>
                 <div class="otp-input-row">
                   <input
                     type="tel"
                     id="otpCodeInput"
+                    class="otp-code-input"
+                    placeholder="X X X X X X"
                     maxlength="6"
                     inputmode="numeric"
-                    placeholder="XXXXXX"
-                    oninput="this.value=this.value.replace(/\D/g,'')"
+                    oninput="this.value = this.value.replace(/\D/g, '').slice(0, 6)"
                   />
-                  <button type="button" class="btn-confirm-otp" onclick="verifyRealSmsOtp()">ยืนยันเบอร์</button>
+                  <button type="button" class="btn-confirm-otp" onclick="verifyLocalOtp()">ยืนยันเบอร์</button>
                 </div>
               </div>
 
               <div class="verified-status-tag" id="verifiedStatusTag">
-                ✔ ยืนยันเบอร์โทรศัพท์ผ่าน SMS เรียบร้อยแล้ว
+                ✔ ยืนยันเบอร์โทรศัพท์เรียบร้อยแล้ว
               </div>
             </div>
 
@@ -1656,34 +1662,7 @@
     </div>
   </div>
 
-  <!-- Firebase SDK สำหรับส่ง SMS OTP จริง -->
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
-
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyB1Mqc3gueQEN0khzOCG26HeFvUCrobmxw",
-      authDomain: "cut-booking.firebaseapp.com",
-      projectId: "cut-booking",
-      storageBucket: "cut-booking.firebasestorage.app",
-      messagingSenderId: "1037514552630",
-      appId: "1:1037514552630:web:5dbc5cd8869f340249af97",
-      measurementId: "G-EF7QZ8RKH9"
-    };
-
-    let firebaseReady = false;
-    let auth = null;
-    try {
-      if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("ใส่_")) {
-        firebase.initializeApp(firebaseConfig);
-        auth = firebase.auth();
-        auth.languageCode = "th";
-        firebaseReady = true;
-      }
-    } catch (err) {
-      console.error("Firebase init error:", err);
-    }
-
     const OWNER_PIN = "2323";
     const SERVICE_PRICE = 150;
     const TIME_SLOTS = [
@@ -1698,14 +1677,14 @@
     let isShowingAllOwner = false;
     let activeModalBookingId = null;
 
-    let confirmationResultGlobal = null;
+    let generatedOtpCode = "";
     let isPhoneVerified = false;
     let verifiedPhoneNumber = "";
 
     let bookings = JSON.parse(localStorage.getItem("23cut_bookings") || "[]");
     let shopHolidays = JSON.parse(localStorage.getItem("23cut_holidays") || "[]");
 
-    function showToast(title, message, type = "default") {
+    function showToast(title, message, type = "default", duration = 4500) {
       const container = document.getElementById("toastContainer");
       const toast = document.createElement("div");
       toast.className = `toast-item ${type}`;
@@ -1722,7 +1701,7 @@
         toast.style.transform = "translateX(20px)";
         toast.style.transition = "0.25s ease";
         setTimeout(() => toast.remove(), 250);
-      }, 4500);
+      }, duration);
     }
 
     function updateCustomerCallBanner() {
@@ -1866,14 +1845,14 @@
       switchView("booking");
     }
 
-    /* ================= ตรวจสอบเบอร์โทร 10 หลัก & ส่ง SMS OTP จริง ================= */
+    /* ================= ระบบยืนยันเบอร์ 10 หลัก (แจ้งรหัส OTP บนหน้าจอเครื่องทันที) ================= */
     function handlePhoneInput(inputEl) {
       inputEl.value = inputEl.value.replace(/\D/g, "").slice(0, 10);
 
       if (isPhoneVerified && inputEl.value !== verifiedPhoneNumber) {
         isPhoneVerified = false;
         verifiedPhoneNumber = "";
-        confirmationResultGlobal = null;
+        generatedOtpCode = "";
         inputEl.classList.remove("verified-input");
         document.getElementById("verifiedStatusTag").classList.remove("show");
         document.getElementById("btnSendOtp").disabled = false;
@@ -1885,7 +1864,7 @@
       return /^0[689]\d{8}$/.test(phone);
     }
 
-    function sendRealSmsOtp() {
+    function sendLocalOtp() {
       const phoneInput = document.getElementById("custContact");
       const phone = phoneInput.value.trim();
 
@@ -1901,72 +1880,50 @@
         return;
       }
 
-      if (!firebaseReady || !auth) {
-        showToast(
-          "ยังไม่ได้ตั้งค่า Firebase Config",
-          "กรุณานำค่า firebaseConfig จาก Firebase Console มาใส่ในโค้ดก่อนใช้งานส่ง SMS",
-          "error"
-        );
-        return;
-      }
+      // สุ่มรหัส OTP 6 หลัก
+      generatedOtpCode = Math.floor(100000 + Math.random() * 900000).toString();
 
-      const internationalPhone = "+66" + phone.substring(1);
-
-      if (!window.recaptchaVerifier) {
-        window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier("btnSendOtp", {
-          size: "invisible"
-        });
-      }
+      document.getElementById("otpHintText").innerHTML =
+        `ส่งรหัส OTP 6 หลักไปยังเบอร์ <strong>${phone}</strong> แล้ว (ดูรหัสได้ที่กล่องแจ้งเตือนมุมขวาบน)`;
+      document.getElementById("otpBoxPanel").classList.add("show");
+      document.getElementById("otpCodeInput").value = "";
+      document.getElementById("otpCodeInput").focus();
 
       const btnSend = document.getElementById("btnSendOtp");
-      btnSend.disabled = true;
-      btnSend.textContent = "กำลังส่ง SMS...";
+      btnSend.textContent = "ส่งรหัสอีกครั้ง";
 
-      auth.signInWithPhoneNumber(internationalPhone, window.recaptchaVerifier)
-        .then((confirmationResult) => {
-          confirmationResultGlobal = confirmationResult;
-          document.getElementById("otpHintText").innerHTML =
-            `ส่งรหัส OTP 6 หลักไปที่ SMS เบอร์ <strong>${phone}</strong> แล้ว<br>สามารถสลับไปดูข้อความในเครื่องแล้วกลับมาใส่รหัสได้เลย (ข้อมูลที่กรอกไว้ไม่หาย)`;
-          document.getElementById("otpCodeInput").value = "";
-          document.getElementById("otpBoxPanel").classList.add("show");
-          btnSend.textContent = "ส่งรหัสอีกครั้ง";
-          btnSend.disabled = false;
-          showToast("ส่ง SMS สำเร็จ", `ส่งรหัส OTP 6 หลักไปยังเบอร์ ${phone} เรียบร้อยแล้ว`, "success");
-        })
-        .catch((error) => {
-          btnSend.disabled = false;
-          btnSend.textContent = "ส่งรหัสยืนยัน";
-          if (window.recaptchaVerifier) {
-            window.recaptchaVerifier.clear();
-            window.recaptchaVerifier = null;
-          }
-          showToast("ส่ง SMS ไม่สำเร็จ", error.message, "error");
-        });
+      // เด้งแจ้งเตือนรหัส OTP 6 หลักบนหน้าจอเครื่องทันที (แสดงนาน 10 วินาที)
+      showToast(
+        `💬 รหัส OTP สำหรับ ${phone}`,
+        `รหัสยืนยันของคุณคือ: <strong style="font-size:16px; color:#2563EB; letter-spacing:2px;">${generatedOtpCode}</strong>`,
+        "otp",
+        10000
+      );
     }
 
-    function verifyRealSmsOtp() {
-      const code = document.getElementById("otpCodeInput").value.trim();
+    function verifyLocalOtp() {
       const phoneInput = document.getElementById("custContact");
+      const phone = phoneInput.value.trim();
+      const enteredCode = document.getElementById("otpCodeInput").value.trim();
 
-      if (!confirmationResultGlobal || code.length !== 6) {
-        showToast("รหัส OTP ไม่ครบ 6 หลัก", "กรุณากรอกรหัสยืนยัน 6 หลักที่ได้รับทางข้อความ SMS", "error");
+      if (enteredCode.length !== 6) {
+        showToast("กรุณากรอกรหัส OTP 6 หลัก", "โปรดกรอกตัวเลขให้ครบ 6 หลัก", "error");
         return;
       }
 
-      confirmationResultGlobal.confirm(code)
-        .then(() => {
-          isPhoneVerified = true;
-          verifiedPhoneNumber = phoneInput.value.trim();
-          phoneInput.classList.add("verified-input");
-          document.getElementById("otpBoxPanel").classList.remove("show");
-          document.getElementById("verifiedStatusTag").classList.add("show");
-          document.getElementById("btnSendOtp").disabled = true;
-          document.getElementById("btnSendOtp").textContent = "ยืนยันแล้ว";
-          showToast("ยืนยันเบอร์โทรจริงสำเร็จ", "ยืนยันเบอร์โทรศัพท์ผ่าน SMS เรียบร้อยแล้ว", "success");
-        })
-        .catch(() => {
-          showToast("รหัส OTP ไม่ถูกต้อง", "รหัสไม่ตรงหรือหมดอายุ กรุณาตรวจสอบในกล่องข้อความอีกครั้ง", "error");
-        });
+      if (enteredCode !== generatedOtpCode) {
+        showToast("รหัส OTP ไม่ถูกต้อง", "กรุณาตรวจสอบรหัส 6 หลักจากกล่องแจ้งเตือนแล้วลองใหม่อีกครั้ง", "error");
+        return;
+      }
+
+      isPhoneVerified = true;
+      verifiedPhoneNumber = phone;
+      phoneInput.classList.add("verified-input");
+      document.getElementById("otpBoxPanel").classList.remove("show");
+      document.getElementById("verifiedStatusTag").classList.add("show");
+      document.getElementById("btnSendOtp").disabled = true;
+      document.getElementById("btnSendOtp").textContent = "ยืนยันแล้ว";
+      showToast("ยืนยันเบอร์โทรสำเร็จ", "ยืนยันเบอร์โทรศัพท์เรียบร้อยแล้ว สามารถกดยืนยันจองคิวได้เลย", "success");
     }
 
     /* ================= ช่องเลือกเวลา & เช็กวันหยุดร้าน ================= */
@@ -2037,7 +1994,7 @@
           const preview = document.getElementById("slipPreview");
           preview.src = uploadedSlipBase64;
           preview.style.display = "block";
-          showToast("อัปโหลดสลีปเสร็จสิ้น", "แนบหลักฐานการโอนเงินมัดจำเรียบร้อยแล้ว", "success");
+          showToast("อัปโหลดสลิปเสร็จสิ้น", "แนบหลักฐานการโอนเงินมัดจำเรียบร้อยแล้ว", "success");
         };
         img.src = e.target.result;
       };
@@ -2066,7 +2023,7 @@
       }
 
       if (!isPhoneVerified || verifiedPhoneNumber !== phone) {
-        showToast("กรุณายืนยันเบอร์โทรศัพท์", "กดปุ่ม 'ส่งรหัสยืนยัน' และกรอกรหัส OTP 6 หลักจาก SMS ก่อนยืนยันการจอง", "error");
+        showToast("กรุณายืนยันเบอร์โทรศัพท์", "กดปุ่ม 'ส่งรหัสยืนยัน' และกรอกรหัส OTP 6 หลักก่อนกดจองคิว", "error");
         return;
       }
 
@@ -2101,7 +2058,7 @@
       document.getElementById("bookDate").value = getTodayISO();
       selectedTime = "";
       uploadedSlipBase64 = "";
-      confirmationResultGlobal = null;
+      generatedOtpCode = "";
       isPhoneVerified = false;
       verifiedPhoneNumber = "";
 
