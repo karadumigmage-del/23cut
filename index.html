@@ -22,6 +22,7 @@
       --text-brown: #5C473E;
       --text-muted: #9E9087;
       --accent-green: #1E7E34;
+      --accent-red: #DC3545;
       --success-circle: #C8E6C9;
       --shadow-card: 0 12px 32px rgba(62, 44, 35, 0.14);
       --shadow-soft: 0 4px 12px rgba(62, 44, 35, 0.08);
@@ -65,7 +66,7 @@
       border-radius: 12px;
       padding: 12px 16px;
       width: 100%;
-      max-width: 350px;
+      max-width: 360px;
       box-shadow: 0 10px 28px rgba(44, 34, 30, 0.18);
       display: flex;
       align-items: flex-start;
@@ -76,6 +77,7 @@
 
     .toast-item.success { border-left-color: var(--accent-green); }
     .toast-item.call { border-left-color: #D97706; background: #FFFDF7; }
+    .toast-item.error { border-left-color: var(--accent-red); background: #FFF9F9; }
 
     .toast-content strong {
       display: block;
@@ -131,7 +133,7 @@
       flex-shrink: 0;
     }
 
-    /* ================= HEADER (Desktop First) ================= */
+    /* ================= HEADER ================= */
     header {
       background-color: var(--bg-header);
       height: 100px;
@@ -398,6 +400,123 @@
       border-color: var(--primary-brown);
     }
 
+    .input-box.verified-input {
+      border-color: var(--accent-green);
+      background-color: #F4FBF6;
+    }
+
+    /* แถวเบอร์โทร + ปุ่มส่ง SMS OTP */
+    .phone-verify-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn-otp {
+      height: 44px;
+      padding: 0 14px;
+      background-color: var(--primary-brown);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: 0.2s;
+    }
+
+    .btn-otp:hover:not(:disabled) {
+      background-color: var(--primary-brown-hover);
+    }
+
+    .btn-otp:disabled {
+      background-color: #B8A99F;
+      cursor: not-allowed;
+    }
+
+    .otp-box-panel {
+      background-color: #FAF6F3;
+      border: 1px solid #DFD4CC;
+      border-radius: 10px;
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .otp-box-panel.show {
+      display: flex;
+    }
+
+    .otp-hint-text {
+      font-size: 11.5px;
+      color: #5C473E;
+      line-height: 1.45;
+    }
+
+    .otp-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .otp-input-row input {
+      flex: 1;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid var(--border-soft);
+      border-radius: 8px;
+      font-size: 15px;
+      letter-spacing: 4px;
+      text-align: center;
+      font-weight: 600;
+      outline: none;
+    }
+
+    .btn-confirm-otp {
+      height: 38px;
+      padding: 0 16px;
+      background-color: var(--accent-green);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .verified-status-tag {
+      display: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent-green);
+      align-items: center;
+      gap: 4px;
+    }
+
+    .verified-status-tag.show {
+      display: flex;
+    }
+
+    /* แจ้งเตือนวันหยุดร้าน */
+    .holiday-notice-box {
+      background-color: #FFF5F5;
+      border: 1px solid #FEB2B2;
+      color: #C53030;
+      border-radius: 9px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-align: center;
+      display: none;
+    }
+
+    .holiday-notice-box.show {
+      display: block;
+    }
+
     .time-slots-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -632,7 +751,7 @@
       flex-direction: column;
       gap: 10px;
       overflow-y: auto;
-      max-height: 260px;
+      max-height: 290px;
     }
 
     .queue-result-item {
@@ -650,6 +769,31 @@
     .queue-result-item.is-called {
       background: #FFF8E7;
       border-color: #F59E0B;
+    }
+
+    .queue-right-actions {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-cancel-queue-cust {
+      background-color: #FFFFFF;
+      color: #DC3545;
+      border: 1px solid #F5C2C7;
+      border-radius: 7px;
+      padding: 5px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-cancel-queue-cust:hover {
+      background-color: #DC3545;
+      color: #FFFFFF;
     }
 
     .check-footer-row {
@@ -707,7 +851,7 @@
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
     }
 
     .stat-card {
@@ -748,6 +892,90 @@
       font-size: 22px;
       font-weight: 700;
       color: var(--text-dark);
+    }
+
+    /* แผงจัดการวันหยุดร้าน */
+    .holiday-manager-panel {
+      background: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px 24px;
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .holiday-manager-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .holiday-title-area h3 {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-dark);
+    }
+
+    .holiday-title-area p {
+      font-size: 12px;
+      color: #7D6E66;
+    }
+
+    .holiday-controls {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-add-holiday {
+      background-color: #DC3545;
+      color: #FFFFFF;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 14px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-add-holiday:hover {
+      background-color: #B02A37;
+    }
+
+    .holiday-tags-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .holiday-tag {
+      background-color: #FFF5F5;
+      border: 1px solid #FEB2B2;
+      color: #C53030;
+      border-radius: 99px;
+      padding: 4px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .holiday-tag button {
+      background: none;
+      border: none;
+      color: #C53030;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 13px;
+      line-height: 1;
     }
 
     .schedule-panel {
@@ -929,10 +1157,8 @@
     }
 
     /* =================================================================
-       RESPONSIVE BREAKPOINTS (เรียงจากจอใหญ่ลงจอเล็กเพื่อไม่ให้ทับซ้อน)
+       RESPONSIVE BREAKPOINTS
        ================================================================= */
-
-    /* 1. แท็บเล็ต / จอเล็กกว่า 840px */
     @media screen and (max-width: 840px) {
       header {
         padding: 0 24px;
@@ -951,7 +1177,6 @@
       }
     }
 
-    /* 2. มือถือทั่วไป (iPhone 12/13/14/15, Samsung Galaxy, Oppo, Vivo: 360px - 600px) */
     @media screen and (max-width: 600px) {
       header {
         height: 74px;
@@ -992,7 +1217,7 @@
       }
 
       .top-banner-row {
-        align-items: center;
+        align-items: flex-start;
         justify-content: space-between;
         gap: 10px;
         margin-bottom: 18px;
@@ -1005,7 +1230,7 @@
 
       .page-title-group p {
         font-size: 12px;
-        margin-top: 2px;
+        margin-top: 3px;
       }
 
       .btn-brown {
@@ -1023,6 +1248,20 @@
       .check-queue-card {
         padding: 24px 18px;
         min-height: 360px;
+      }
+
+      .queue-result-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .queue-right-actions {
+        width: 100%;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        border-top: 1px dashed #DFD4CC;
+        padding-top: 8px;
       }
 
       .form-actions-bottom {
@@ -1052,12 +1291,11 @@
         font-size: 18px;
       }
 
-      .schedule-panel {
-        padding: 18px 14px;
+      .schedule-panel, .holiday-manager-panel {
+        padding: 16px 14px;
       }
     }
 
-    /* 3. มือถือจอเล็กพิเศษ (iPhone SE รุ่นเก่า / จอกว้างไม่เกิน 365px) */
     @media screen and (max-width: 365px) {
       header {
         height: 68px;
@@ -1164,7 +1402,7 @@
       <div class="top-banner-row">
         <div class="page-title-group">
           <h1>จองคิวร้านตัดผม</h1>
-          <p>ทุกทรงทั้งตัด+สระจบที่ 150 บาท!!!</p>
+          <p>ตัด • สระ • เซ็ต • โกนหนวด ในราคา 150 บาท</p>
         </div>
         <button class="btn-brown" onclick="switchView('check')">ตรวจสอบคิว</button>
       </div>
@@ -1174,8 +1412,8 @@
           <!-- คอลัมน์ซ้าย -->
           <div style="display: flex; flex-direction: column; gap: 18px;">
             <div class="form-group">
-              <label>ชื่อ-นามสกุล,ชื่อเล่น</label>
-              <input type="text" id="custName" class="input-box" placeholder="กรุณากรอกชื่อ" required />
+              <label>ชื่อเล่น</label>
+              <input type="text" id="custName" class="input-box" placeholder="กรุณากรอกชื่อเล่น" required />
             </div>
 
             <div class="form-group">
@@ -1185,6 +1423,9 @@
 
             <div class="form-group">
               <label>เวลาที่ต้องการจอง</label>
+              <div id="holidayNoticeBox" class="holiday-notice-box">
+                🚫 ขออภัย ร้านหยุดให้บริการในวันที่ท่านเลือก กรุณาเลือกวันอื่น
+              </div>
               <div class="time-slots-grid" id="timeSlotsGrid"></div>
             </div>
           </div>
@@ -1192,8 +1433,42 @@
           <!-- คอลัมน์ขวา -->
           <div style="display: flex; flex-direction: column; gap: 18px;">
             <div class="form-group">
-              <label>ช่องทางการติดต่อ</label>
-              <input type="text" id="custContact" class="input-box" placeholder="กรุณากรอกช่องทางการติดต่อ" required />
+              <label>เบอร์โทรศัพท์ (10 หลัก)</label>
+              <div class="phone-verify-row">
+                <input
+                  type="tel"
+                  id="custContact"
+                  class="input-box"
+                  placeholder="08XXXXXXXX"
+                  maxlength="10"
+                  inputmode="numeric"
+                  oninput="handlePhoneInput(this)"
+                  required
+                />
+                <button type="button" id="btnSendOtp" class="btn-otp" onclick="sendRealSmsOtp()">ส่งรหัสยืนยัน</button>
+              </div>
+
+              <!-- กล่องกรอกรหัส OTP 6 หลักที่ส่งเข้า SMS มือถือจริง -->
+              <div class="otp-box-panel" id="otpBoxPanel">
+                <span class="otp-hint-text" id="otpHintText">
+                  ส่งรหัส OTP 6 หลักไปยังข้อความ SMS ในมือถือของคุณแล้ว (สลับไปดูข้อความแล้วกลับมาใส่ได้เลย)
+                </span>
+                <div class="otp-input-row">
+                  <input
+                    type="tel"
+                    id="otpCodeInput"
+                    maxlength="6"
+                    inputmode="numeric"
+                    placeholder="XXXXXX"
+                    oninput="this.value=this.value.replace(/\D/g,'')"
+                  />
+                  <button type="button" class="btn-confirm-otp" onclick="verifyRealSmsOtp()">ยืนยันเบอร์</button>
+                </div>
+              </div>
+
+              <div class="verified-status-tag" id="verifiedStatusTag">
+                ✔ ยืนยันเบอร์โทรศัพท์ผ่าน SMS เรียบร้อยแล้ว
+              </div>
             </div>
 
             <div class="form-group">
@@ -1249,12 +1524,12 @@
                 <circle cx="11" cy="11" r="8"></circle>
                 <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
-              <input type="text" id="searchNameInput" placeholder="กรุณากรอกชื่อ" oninput="handleSearchInput()" />
+              <input type="text" id="searchNameInput" placeholder="กรุณากรอกชื่อเล่น" oninput="handleSearchInput()" />
             </div>
             <button type="submit" class="btn-search-outline">ค้นหา</button>
           </form>
 
-          <div class="result-label">รายชื่อ</div>
+          <div class="result-label">รายชื่อ (สามารถยกเลิกคิวได้ล่วงหน้าอย่างน้อย 2 ชั่วโมงก่อนเวลานัด)</div>
           <div class="queue-result-list" id="queueResultList"></div>
         </div>
 
@@ -1282,9 +1557,9 @@
 
     <!-- 5. หน้าจัดการคิว & สรุปรายได้ของร้าน -->
     <section id="view-owner" class="view-section">
-      <div class="page-title-group" style="margin-bottom: 22px;">
+      <div class="page-title-group" style="margin-bottom: 20px;">
         <h1>จัดการคิว &amp; สรุปรายได้ของร้าน</h1>
-        <p>ตรวจสอบสลิปโอนเงิน เรียกคิวลูกค้า อัปเดตสถานะ และดูรายรับรวมในแต่ละวัน</p>
+        <p>ตรวจสอบสลิปโอนเงิน เรียกคิวลูกค้า กำหนดวันหยุดร้าน และดูรายรับรวม</p>
       </div>
 
       <div class="stats-grid-4">
@@ -1321,11 +1596,26 @@
         </div>
       </div>
 
+      <!-- แผงกำหนดวันหยุดร้าน -->
+      <div class="holiday-manager-panel">
+        <div class="holiday-manager-top">
+          <div class="holiday-title-area">
+            <h3>🗓️ จัดการวันหยุดร้าน</h3>
+            <p>เลือกวันที่ต้องการปิดร้าน ลูกค้าจะไม่สามารถจองคิวในวันที่กำหนดได้</p>
+          </div>
+          <div class="holiday-controls">
+            <input type="date" id="holidayPickerInput" class="date-filter-input" />
+            <button type="button" class="btn-add-holiday" onclick="addShopHoliday()">+ กำหนดเป็นวันหยุด</button>
+          </div>
+        </div>
+        <div class="holiday-tags-list" id="holidayTagsList"></div>
+      </div>
+
       <div class="schedule-panel">
         <div class="schedule-header">
           <h2>ตารางนัดหมาย</h2>
           <div class="schedule-controls">
-            <span>ตารางนัดหมาย</span>
+            <span>วันที่</span>
             <input type="date" id="ownerDateFilter" class="date-filter-input" onchange="renderOwnerDashboard(false)" />
             <button class="btn-view-all" id="btnViewAll" onclick="renderOwnerDashboard(true)">ดูทั้งหมด</button>
           </div>
@@ -1366,7 +1656,34 @@
     </div>
   </div>
 
+  <!-- Firebase SDK สำหรับส่ง SMS OTP จริง -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+
   <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyB1Mqc3gueQEN0khzOCG26HeFvUCrobmxw",
+      authDomain: "cut-booking.firebaseapp.com",
+      projectId: "cut-booking",
+      storageBucket: "cut-booking.firebasestorage.app",
+      messagingSenderId: "1037514552630",
+      appId: "1:1037514552630:web:5dbc5cd8869f340249af97",
+      measurementId: "G-EF7QZ8RKH9"
+    };
+
+    let firebaseReady = false;
+    let auth = null;
+    try {
+      if (firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("ใส่_")) {
+        firebase.initializeApp(firebaseConfig);
+        auth = firebase.auth();
+        auth.languageCode = "th";
+        firebaseReady = true;
+      }
+    } catch (err) {
+      console.error("Firebase init error:", err);
+    }
+
     const OWNER_PIN = "2323";
     const SERVICE_PRICE = 150;
     const TIME_SLOTS = [
@@ -1380,7 +1697,13 @@
     let currentView = "booking";
     let isShowingAllOwner = false;
     let activeModalBookingId = null;
+
+    let confirmationResultGlobal = null;
+    let isPhoneVerified = false;
+    let verifiedPhoneNumber = "";
+
     let bookings = JSON.parse(localStorage.getItem("23cut_bookings") || "[]");
+    let shopHolidays = JSON.parse(localStorage.getItem("23cut_holidays") || "[]");
 
     function showToast(title, message, type = "default") {
       const container = document.getElementById("toastContainer");
@@ -1399,7 +1722,7 @@
         toast.style.transform = "translateX(20px)";
         toast.style.transition = "0.25s ease";
         setTimeout(() => toast.remove(), 250);
-      }, 4200);
+      }, 4500);
     }
 
     function updateCustomerCallBanner() {
@@ -1430,6 +1753,9 @@
           const newest = bookings[bookings.length - 1];
           showToast("มีรายการจองคิวใหม่!", `ลูกค้า: ${newest.name} เวลา ${newest.time}`, "default");
           renderOwnerDashboard(isShowingAllOwner);
+        } else if (bookings.length < oldBookings.length && currentView === "owner") {
+          showToast("ลูกค้ายกเลิกคิว", "อัปเดตตารางนัดหมายเรียบร้อยแล้ว", "default");
+          renderOwnerDashboard(isShowingAllOwner);
         }
 
         const newlyCalled = bookings.find(b =>
@@ -1446,11 +1772,21 @@
           searchCustomerQueue();
         }
       }
+
+      if (e.key === "23cut_holidays") {
+        shopHolidays = JSON.parse(e.newValue || "[]");
+        if (currentView === "booking") renderTimeSlots();
+        if (currentView === "owner") renderHolidayTags();
+      }
     });
 
     function saveBookings() {
       localStorage.setItem("23cut_bookings", JSON.stringify(bookings));
       updateCustomerCallBanner();
+    }
+
+    function saveHolidays() {
+      localStorage.setItem("23cut_holidays", JSON.stringify(shopHolidays));
     }
 
     function handleLogoFallback(imgEl) {
@@ -1480,6 +1816,8 @@
       document.getElementById("bookDate").value = today;
       document.getElementById("bookDate").min = today;
       document.getElementById("ownerDateFilter").value = today;
+      document.getElementById("holidayPickerInput").value = today;
+      document.getElementById("holidayPickerInput").min = today;
       renderTimeSlots();
       updateCustomerCallBanner();
     });
@@ -1508,6 +1846,7 @@
       } else if (viewName === "owner") {
         roleSwitcher.style.display = "none";
         ownerProfileMenu.style.display = "block";
+        renderHolidayTags();
         const today = getTodayISO();
         const hasToday = bookings.some(b => b.date === today);
         renderOwnerDashboard(!hasToday && bookings.length > 0);
@@ -1527,13 +1866,128 @@
       switchView("booking");
     }
 
+    /* ================= ตรวจสอบเบอร์โทร 10 หลัก & ส่ง SMS OTP จริง ================= */
+    function handlePhoneInput(inputEl) {
+      inputEl.value = inputEl.value.replace(/\D/g, "").slice(0, 10);
+
+      if (isPhoneVerified && inputEl.value !== verifiedPhoneNumber) {
+        isPhoneVerified = false;
+        verifiedPhoneNumber = "";
+        confirmationResultGlobal = null;
+        inputEl.classList.remove("verified-input");
+        document.getElementById("verifiedStatusTag").classList.remove("show");
+        document.getElementById("btnSendOtp").disabled = false;
+        document.getElementById("btnSendOtp").textContent = "ส่งรหัสยืนยัน";
+      }
+    }
+
+    function isValidThaiMobile(phone) {
+      return /^0[689]\d{8}$/.test(phone);
+    }
+
+    function sendRealSmsOtp() {
+      const phoneInput = document.getElementById("custContact");
+      const phone = phoneInput.value.trim();
+
+      if (phone.length !== 10) {
+        showToast("เบอร์โทรศัพท์ไม่ครบ 10 หลัก", "กรุณากรอกเบอร์โทรศัพท์เป็นตัวเลขให้ครบ 10 หลัก", "error");
+        phoneInput.focus();
+        return;
+      }
+
+      if (!isValidThaiMobile(phone)) {
+        showToast("รูปแบบเบอร์โทรไม่ถูกต้อง", "กรุณากรอกเบอร์มือถือที่ขึ้นต้นด้วย 06, 08 หรือ 09 เท่านั้น", "error");
+        phoneInput.focus();
+        return;
+      }
+
+      if (!firebaseReady || !auth) {
+        showToast(
+          "ยังไม่ได้ตั้งค่า Firebase Config",
+          "กรุณานำค่า firebaseConfig จาก Firebase Console มาใส่ในโค้ดก่อนใช้งานส่ง SMS",
+          "error"
+        );
+        return;
+      }
+
+      const internationalPhone = "+66" + phone.substring(1);
+
+      if (!window.recaptchaVerifier) {
+        window.recaptchaVerifier = new firebase.auth.RecaptchaVerifier("btnSendOtp", {
+          size: "invisible"
+        });
+      }
+
+      const btnSend = document.getElementById("btnSendOtp");
+      btnSend.disabled = true;
+      btnSend.textContent = "กำลังส่ง SMS...";
+
+      auth.signInWithPhoneNumber(internationalPhone, window.recaptchaVerifier)
+        .then((confirmationResult) => {
+          confirmationResultGlobal = confirmationResult;
+          document.getElementById("otpHintText").innerHTML =
+            `ส่งรหัส OTP 6 หลักไปที่ SMS เบอร์ <strong>${phone}</strong> แล้ว<br>สามารถสลับไปดูข้อความในเครื่องแล้วกลับมาใส่รหัสได้เลย (ข้อมูลที่กรอกไว้ไม่หาย)`;
+          document.getElementById("otpCodeInput").value = "";
+          document.getElementById("otpBoxPanel").classList.add("show");
+          btnSend.textContent = "ส่งรหัสอีกครั้ง";
+          btnSend.disabled = false;
+          showToast("ส่ง SMS สำเร็จ", `ส่งรหัส OTP 6 หลักไปยังเบอร์ ${phone} เรียบร้อยแล้ว`, "success");
+        })
+        .catch((error) => {
+          btnSend.disabled = false;
+          btnSend.textContent = "ส่งรหัสยืนยัน";
+          if (window.recaptchaVerifier) {
+            window.recaptchaVerifier.clear();
+            window.recaptchaVerifier = null;
+          }
+          showToast("ส่ง SMS ไม่สำเร็จ", error.message, "error");
+        });
+    }
+
+    function verifyRealSmsOtp() {
+      const code = document.getElementById("otpCodeInput").value.trim();
+      const phoneInput = document.getElementById("custContact");
+
+      if (!confirmationResultGlobal || code.length !== 6) {
+        showToast("รหัส OTP ไม่ครบ 6 หลัก", "กรุณากรอกรหัสยืนยัน 6 หลักที่ได้รับทางข้อความ SMS", "error");
+        return;
+      }
+
+      confirmationResultGlobal.confirm(code)
+        .then(() => {
+          isPhoneVerified = true;
+          verifiedPhoneNumber = phoneInput.value.trim();
+          phoneInput.classList.add("verified-input");
+          document.getElementById("otpBoxPanel").classList.remove("show");
+          document.getElementById("verifiedStatusTag").classList.add("show");
+          document.getElementById("btnSendOtp").disabled = true;
+          document.getElementById("btnSendOtp").textContent = "ยืนยันแล้ว";
+          showToast("ยืนยันเบอร์โทรจริงสำเร็จ", "ยืนยันเบอร์โทรศัพท์ผ่าน SMS เรียบร้อยแล้ว", "success");
+        })
+        .catch(() => {
+          showToast("รหัส OTP ไม่ถูกต้อง", "รหัสไม่ตรงหรือหมดอายุ กรุณาตรวจสอบในกล่องข้อความอีกครั้ง", "error");
+        });
+    }
+
+    /* ================= ช่องเลือกเวลา & เช็กวันหยุดร้าน ================= */
     function renderTimeSlots() {
       const grid = document.getElementById("timeSlotsGrid");
+      const holidayNotice = document.getElementById("holidayNoticeBox");
       const chosenDate = document.getElementById("bookDate").value;
       const now = new Date();
       const todayISO = getTodayISO();
+      const isHoliday = shopHolidays.includes(chosenDate);
 
       grid.innerHTML = "";
+
+      if (isHoliday) {
+        selectedTime = "";
+        holidayNotice.classList.add("show");
+        return;
+      } else {
+        holidayNotice.classList.remove("show");
+      }
+
       TIME_SLOTS.forEach(slot => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -1583,7 +2037,7 @@
           const preview = document.getElementById("slipPreview");
           preview.src = uploadedSlipBase64;
           preview.style.display = "block";
-          showToast("อัปโหลดสลิปเรียบร้อย", "แนบหลักฐานการโอนเงินมัดจำสำเร็จ", "success");
+          showToast("อัปโหลดสลีปเสร็จสิ้น", "แนบหลักฐานการโอนเงินมัดจำเรียบร้อยแล้ว", "success");
         };
         img.src = e.target.result;
       };
@@ -1592,18 +2046,34 @@
 
     function handleBookingSubmit(e) {
       e.preventDefault();
-      if (!selectedTime) {
-        showToast("กรุณาเลือกเวลา", "โปรดเลือกช่วงเวลาที่ต้องการจองคิวก่อนกดยืนยัน", "default");
+      const custName = document.getElementById("custName").value.trim();
+      const bookDate = document.getElementById("bookDate").value;
+      const phone = document.getElementById("custContact").value.trim();
+
+      if (shopHolidays.includes(bookDate)) {
+        showToast("ร้านหยุดให้บริการในวันนี้", "กรุณาเลือกวันที่อื่นที่ร้านเปิดให้บริการ", "error");
         return;
       }
 
-      const custName = document.getElementById("custName").value.trim();
-      const bookDate = document.getElementById("bookDate").value;
+      if (!selectedTime) {
+        showToast("กรุณาเลือกเวลา", "โปรดเลือกช่วงเวลาที่ต้องการจองคิวก่อนกดยืนยัน", "error");
+        return;
+      }
+
+      if (phone.length !== 10 || !isValidThaiMobile(phone)) {
+        showToast("เบอร์โทรศัพท์ไม่ถูกต้อง", "กรุณากรอกเบอร์โทรศัพท์มือถือ 10 หลักให้ถูกต้อง", "error");
+        return;
+      }
+
+      if (!isPhoneVerified || verifiedPhoneNumber !== phone) {
+        showToast("กรุณายืนยันเบอร์โทรศัพท์", "กดปุ่ม 'ส่งรหัสยืนยัน' และกรอกรหัส OTP 6 หลักจาก SMS ก่อนยืนยันการจอง", "error");
+        return;
+      }
 
       const newBooking = {
         id: Date.now(),
         name: custName,
-        contact: document.getElementById("custContact").value.trim(),
+        contact: phone,
         date: bookDate,
         time: selectedTime,
         price: SERVICE_PRICE,
@@ -1618,7 +2088,7 @@
       document.getElementById("ownerDateFilter").value = bookDate;
 
       document.getElementById("successBookingDetail").innerHTML =
-        `คุณ <strong>${custName}</strong> วันที่ ${formatThaiDate(bookDate)} เวลา ${newBooking.time}<br>ขอบคุณที่ใช้บริการการจองคิวของ 23 cut`;
+        `คุณ <strong>${custName}</strong> (${phone})<br>วันที่ ${formatThaiDate(bookDate)} เวลา ${newBooking.time}<br>ขอบคุณที่ใช้บริการการจองคิวของ 23 cut`;
 
       showToast("✅ จองคิวสำเร็จ!", `บันทึกคิวของคุณ ${custName} เวลา ${newBooking.time} เรียบร้อยแล้ว`, "success");
 
@@ -1631,11 +2101,23 @@
       document.getElementById("bookDate").value = getTodayISO();
       selectedTime = "";
       uploadedSlipBase64 = "";
+      confirmationResultGlobal = null;
+      isPhoneVerified = false;
+      verifiedPhoneNumber = "";
+
+      const phoneInput = document.getElementById("custContact");
+      phoneInput.classList.remove("verified-input");
+      document.getElementById("otpBoxPanel").classList.remove("show");
+      document.getElementById("verifiedStatusTag").classList.remove("show");
+      document.getElementById("btnSendOtp").disabled = false;
+      document.getElementById("btnSendOtp").textContent = "ส่งรหัสยืนยัน";
+
       document.getElementById("uploadIcon").style.display = "block";
       document.getElementById("slipPreview").style.display = "none";
       renderTimeSlots();
     }
 
+    /* ================= หน้าตรวจสอบคิว + ยกเลิกคิวล่วงหน้า 2 ชั่วโมง ================= */
     function handleSearchSubmit(e) {
       e.preventDefault();
       searchCustomerQueue();
@@ -1648,13 +2130,46 @@
       }
     }
 
+    function getHoursUntilAppointment(dateStr, timeStr) {
+      const hour = parseInt(timeStr.split(":")[0], 10);
+      const [y, m, d] = dateStr.split("-").map(Number);
+      const apptDate = new Date(y, m - 1, d, hour, 0, 0);
+      const now = new Date();
+      return (apptDate.getTime() - now.getTime()) / (1000 * 60 * 60);
+    }
+
+    function customerCancelQueue(id) {
+      const target = bookings.find(b => b.id === id);
+      if (!target) return;
+
+      const hoursLeft = getHoursUntilAppointment(target.date, target.time);
+
+      if (hoursLeft < 2) {
+        showToast(
+          "ไม่สามารถยกเลิกคิวได้",
+          "เหลือเวลาไม่ถึง 2 ชั่วโมงก่อนถึงเวลานัด ไม่สามารถยกเลิกในระยะกระชั้นชิดได้ กรุณาติดต่อทางร้านโดยตรง",
+          "error"
+        );
+        return;
+      }
+
+      if (!confirm(`ยืนยันการยกเลิกคิวของคุณ ${target.name} วันที่ ${formatThaiDate(target.date)} เวลา ${target.time} ใช่หรือไม่?`)) {
+        return;
+      }
+
+      bookings = bookings.filter(b => b.id !== id);
+      saveBookings();
+      searchCustomerQueue();
+      showToast("ยกเลิกคิวเรียบร้อยแล้ว", "ลบรายการจองออกจากระบบและเปิดรอบเวลาว่างเรียบร้อย", "success");
+    }
+
     function searchCustomerQueue() {
       const keyword = document.getElementById("searchNameInput").value.trim().toLowerCase();
       const listEl = document.getElementById("queueResultList");
       listEl.innerHTML = "";
 
       if (!keyword) {
-        listEl.innerHTML = `<div style="color:#9E9087; font-size:13px; padding:12px 0;">กรุณากรอกชื่อเพื่อค้นหาคิวจอง</div>`;
+        listEl.innerHTML = `<div style="color:#9E9087; font-size:13px; padding:12px 0;">กรุณากรอกชื่อเล่นเพื่อค้นหาคิวจอง</div>`;
         return;
       }
 
@@ -1680,6 +2195,10 @@
           ? `<span style="color:#1E7E34; font-size:11.5px;">✔ ยืนยันสลิปแล้ว</span>`
           : `<span style="color:#8C7A6F; font-size:11.5px;">⏳ รอตรวจสอบสลิป</span>`;
 
+        const cancelBtnHtml = item.status !== "done"
+          ? `<button type="button" class="btn-cancel-queue-cust" onclick="customerCancelQueue(${item.id})">ยกเลิกคิว</button>`
+          : "";
+
         const div = document.createElement("div");
         div.className = `queue-result-item ${item.status === 'called' ? 'is-called' : ''}`;
         div.innerHTML = `
@@ -1688,12 +2207,16 @@
             <span style="font-size:12px; color:#6B574E;">วันที่ ${formatThaiDate(item.date)} เวลา ${item.time} • ${slipText}</span>
             ${extraNotice}
           </div>
-          <div>${statusBadge}</div>
+          <div class="queue-right-actions">
+            ${statusBadge}
+            ${cancelBtnHtml}
+          </div>
         `;
         listEl.appendChild(div);
       });
     }
 
+    /* ================= ฝั่งเจ้าของร้าน ================= */
     function handleOwnerLogin(e) {
       e.preventDefault();
       const pin = document.getElementById("ownerPinInput").value.trim();
@@ -1703,7 +2226,7 @@
         const pendingCount = bookings.filter(b => b.status !== "done").length;
         showToast("เข้าสู่ระบบเจ้าของร้านสำเร็จ", `มีคิวที่รอดำเนินการทั้งหมด ${pendingCount} คิว`, "success");
       } else {
-        showToast("รหัสผ่านไม่ถูกต้อง", "กรุณากรอกรหัสผ่านให้ถูกต้อง (รหัสเริ่มต้น: 2323)", "default");
+        showToast("รหัสผ่านไม่ถูกต้อง", "กรุณากรอกรหัสผ่านให้ถูกต้อง", "error");
       }
     }
 
@@ -1714,6 +2237,52 @@
     function logoutOwner() {
       document.getElementById("profilePopover").classList.remove("show");
       switchView("login");
+    }
+
+    function addShopHoliday() {
+      const dateVal = document.getElementById("holidayPickerInput").value;
+      if (!dateVal) {
+        showToast("กรุณาเลือกวันที่", "โปรดเลือกวันที่ต้องการกำหนดเป็นวันหยุดร้าน", "error");
+        return;
+      }
+
+      if (shopHolidays.includes(dateVal)) {
+        showToast("กำหนดวันหยุดนี้ไว้แล้ว", `วันที่ ${formatThaiDate(dateVal)} ถูกตั้งเป็นวันหยุดร้านอยู่แล้ว`, "default");
+        return;
+      }
+
+      shopHolidays.push(dateVal);
+      shopHolidays.sort();
+      saveHolidays();
+      renderHolidayTags();
+      showToast("บันทึกวันหยุดร้านแล้ว", `ปิดรับจองคิวในวันที่ ${formatThaiDate(dateVal)} เรียบร้อย`, "success");
+    }
+
+    function removeShopHoliday(dateVal) {
+      shopHolidays = shopHolidays.filter(d => d !== dateVal);
+      saveHolidays();
+      renderHolidayTags();
+      showToast("เปิดให้บริการตามปกติแล้ว", `ยกเลิกวันหยุดวันที่ ${formatThaiDate(dateVal)} เรียบร้อย`, "default");
+    }
+
+    function renderHolidayTags() {
+      const listEl = document.getElementById("holidayTagsList");
+      listEl.innerHTML = "";
+
+      if (shopHolidays.length === 0) {
+        listEl.innerHTML = `<span style="font-size:12px; color:#9E9087;">ยังไม่มีวันหยุดที่กำหนดไว้ (เปิดให้บริการทุกวัน)</span>`;
+        return;
+      }
+
+      shopHolidays.forEach(dateVal => {
+        const tag = document.createElement("span");
+        tag.className = "holiday-tag";
+        tag.innerHTML = `
+          หยุดวันที่ ${formatThaiDate(dateVal)}
+          <button type="button" title="ยกเลิกวันหยุดนี้" onclick="removeShopHoliday('${dateVal}')">×</button>
+        `;
+        listEl.appendChild(tag);
+      });
     }
 
     function renderOwnerDashboard(showAll = false) {
