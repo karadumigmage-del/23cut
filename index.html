@@ -46,6 +46,47 @@
       flex-direction: column;
     }
 
+    /* ================= BUTTON INTERACTIONS & RIPPLE ================= */
+    button, .upload-dropzone, .badge[onclick] {
+      position: relative;
+      overflow: hidden;
+      user-select: none;
+      transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.2s ease,
+                  border-color 0.2s ease,
+                  box-shadow 0.2s ease,
+                  color 0.2s ease,
+                  opacity 0.2s ease !important;
+    }
+
+    button:not(:disabled):hover, .upload-dropzone:hover, .badge[onclick]:hover {
+      transform: translateY(-1.5px);
+    }
+
+    button:not(:disabled):active, .upload-dropzone:active, .badge[onclick]:active {
+      transform: scale(0.95) translateY(0px) !important;
+    }
+
+    .ripple-wave {
+      position: absolute;
+      border-radius: 50%;
+      transform: scale(0);
+      animation: rippleAnim 0.55s ease-out forwards;
+      background-color: rgba(255, 255, 255, 0.38);
+      pointer-events: none;
+    }
+
+    .ripple-wave.dark {
+      background-color: rgba(135, 107, 94, 0.2);
+    }
+
+    @keyframes rippleAnim {
+      to {
+        transform: scale(3.5);
+        opacity: 0;
+      }
+    }
+
     /* ================= TOAST NOTIFICATION ================= */
     .toast-container {
       position: fixed;
@@ -163,11 +204,16 @@
       cursor: pointer;
       overflow: hidden;
       position: relative;
-      transition: transform 0.2s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
     }
 
     .logo-circle:hover {
-      transform: scale(1.04);
+      transform: scale(1.05);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.18);
+    }
+
+    .logo-circle:active {
+      transform: scale(0.94);
     }
 
     .logo-circle img {
@@ -211,7 +257,11 @@
       color: #6B574E;
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.2s ease;
+    }
+
+    .role-btn:not(.active):hover {
+      background-color: rgba(255, 255, 255, 0.45);
+      color: var(--text-dark);
     }
 
     .role-btn.active {
@@ -239,6 +289,11 @@
       cursor: pointer;
     }
 
+    .profile-icon-btn:hover {
+      background-color: #EFE6DF;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12);
+    }
+
     .profile-popover {
       position: absolute;
       top: 60px;
@@ -253,6 +308,12 @@
       flex-direction: column;
       gap: 24px;
       z-index: 50;
+      animation: popDown 0.18s ease-out;
+    }
+
+    @keyframes popDown {
+      from { opacity: 0; transform: translateY(-8px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .profile-popover.show {
@@ -293,6 +354,12 @@
       cursor: pointer;
     }
 
+    .btn-logout:hover {
+      background-color: #FFF5F5;
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
     /* ================= MAIN CONTAINER ================= */
     main {
       flex: 1;
@@ -312,6 +379,12 @@
 
     .view-section.active {
       display: flex;
+      animation: fadeView 0.22s ease;
+    }
+
+    @keyframes fadeView {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     /* ================= VIEW 1: หน้าจองคิวลูกค้า ================= */
@@ -348,11 +421,11 @@
       white-space: nowrap;
       flex-shrink: 0;
       box-shadow: 0 4px 10px rgba(84, 62, 52, 0.25);
-      transition: 0.2s;
     }
 
     .btn-brown:hover {
       background-color: var(--primary-brown-hover);
+      box-shadow: 0 6px 14px rgba(84, 62, 52, 0.34);
     }
 
     .white-card {
@@ -391,6 +464,7 @@
       color: var(--text-dark);
       background-color: #FFFFFF;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .input-box::placeholder {
@@ -399,6 +473,7 @@
 
     .input-box:focus {
       border-color: var(--primary-brown);
+      box-shadow: 0 0 0 3px rgba(135, 107, 94, 0.14);
     }
 
     .input-box.verified-input {
@@ -425,16 +500,18 @@
       cursor: pointer;
       white-space: nowrap;
       flex-shrink: 0;
-      transition: 0.2s;
+      box-shadow: 0 3px 8px rgba(84, 62, 52, 0.18);
     }
 
     .btn-otp:hover:not(:disabled) {
       background-color: var(--primary-brown-hover);
+      box-shadow: 0 5px 12px rgba(84, 62, 52, 0.28);
     }
 
     .btn-otp:disabled {
       background-color: #B8A99F;
       cursor: not-allowed;
+      box-shadow: none;
     }
 
     .otp-box-panel {
@@ -445,6 +522,7 @@
       display: none;
       flex-direction: column;
       gap: 8px;
+      animation: fadeView 0.2s ease;
     }
 
     .otp-box-panel.show {
@@ -475,10 +553,12 @@
       text-align: center;
       background: #FFFFFF;
       outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
 
     .otp-code-input:focus {
       border-color: var(--primary-brown);
+      box-shadow: 0 0 0 3px rgba(135, 107, 94, 0.14);
     }
 
     .btn-confirm-otp {
@@ -492,6 +572,12 @@
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(30, 126, 52, 0.22);
+    }
+
+    .btn-confirm-otp:hover {
+      background-color: #18682B;
+      box-shadow: 0 5px 12px rgba(30, 126, 52, 0.3);
     }
 
     .verified-status-tag {
@@ -539,12 +625,13 @@
       font-size: 11.5px;
       color: #8C7A6F;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .time-slot:hover:not(:disabled) {
       border-color: var(--primary-brown);
+      background-color: #EAE0D8;
       color: var(--text-dark);
+      box-shadow: 0 3px 8px rgba(62, 44, 35, 0.1);
     }
 
     .time-slot.selected {
@@ -552,6 +639,7 @@
       color: #FFFFFF;
       border-color: var(--primary-brown);
       font-weight: 600;
+      box-shadow: 0 4px 10px rgba(135, 107, 94, 0.28);
     }
 
     .time-slot:disabled {
@@ -577,14 +665,13 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      position: relative;
-      overflow: hidden;
       background-color: #FFFFFF;
-      transition: 0.2s;
     }
 
     .upload-dropzone:hover {
       background-color: #FAF6F3;
+      border-color: var(--primary-brown);
+      box-shadow: 0 4px 12px rgba(62, 44, 35, 0.08);
     }
 
     .upload-dropzone img.preview-img {
@@ -601,6 +688,12 @@
       padding: 6px 24px;
       font-size: 12px;
       cursor: pointer;
+      box-shadow: 0 3px 8px rgba(84, 62, 52, 0.18);
+    }
+
+    .btn-upload-small:hover {
+      background-color: var(--primary-brown-hover);
+      box-shadow: 0 5px 10px rgba(84, 62, 52, 0.25);
     }
 
     .form-actions-bottom {
@@ -620,6 +713,12 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
+      box-shadow: 0 4px 10px rgba(84, 62, 52, 0.22);
+    }
+
+    .btn-confirm:hover {
+      background-color: var(--primary-brown-hover);
+      box-shadow: 0 6px 14px rgba(84, 62, 52, 0.3);
     }
 
     .btn-cancel {
@@ -630,6 +729,12 @@
       padding: 9px 32px;
       font-size: 13px;
       cursor: pointer;
+    }
+
+    .btn-cancel:hover {
+      background-color: #FAF6F3;
+      border-color: var(--border-soft);
+      color: var(--text-dark);
     }
 
     /* ================= VIEW 2: หน้าจองคิวสำเร็จ ================= */
@@ -688,6 +793,12 @@
       font-size: 13px;
       font-weight: 500;
       cursor: pointer;
+      box-shadow: 0 4px 10px rgba(84, 62, 52, 0.2);
+    }
+
+    .success-btn-stack button:hover {
+      background-color: var(--primary-brown-hover);
+      box-shadow: 0 6px 14px rgba(84, 62, 52, 0.28);
     }
 
     /* ================= VIEW 3: หน้าตรวจสอบคิว ================= */
@@ -733,6 +844,11 @@
       outline: none;
     }
 
+    .search-input-wrap input:focus {
+      border-color: var(--primary-brown);
+      box-shadow: 0 0 0 3px rgba(135, 107, 94, 0.14);
+    }
+
     .btn-search-outline {
       height: 38px;
       padding: 0 20px;
@@ -743,6 +859,12 @@
       color: #6B574E;
       cursor: pointer;
       white-space: nowrap;
+    }
+
+    .btn-search-outline:hover {
+      background-color: var(--primary-brown);
+      border-color: var(--primary-brown);
+      color: #FFFFFF;
     }
 
     .result-label {
@@ -795,12 +917,12 @@
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: 0.15s;
     }
 
     .btn-cancel-queue-cust:hover {
       background-color: #DC3545;
       color: #FFFFFF;
+      box-shadow: 0 3px 8px rgba(220, 53, 69, 0.25);
     }
 
     .check-footer-row {
@@ -841,6 +963,11 @@
       outline: none;
     }
 
+    .login-form-box input:focus {
+      border-color: var(--primary-brown);
+      box-shadow: 0 0 0 3px rgba(135, 107, 94, 0.14);
+    }
+
     .login-form-box button {
       width: 100%;
       height: 42px;
@@ -851,6 +978,12 @@
       font-size: 13.5px;
       font-weight: 500;
       cursor: pointer;
+      box-shadow: 0 4px 10px rgba(84, 62, 52, 0.2);
+    }
+
+    .login-form-box button:hover {
+      background-color: var(--primary-brown-hover);
+      box-shadow: 0 6px 14px rgba(84, 62, 52, 0.28);
     }
 
     /* ================= VIEW 5: หน้า Dashboard เจ้าของร้าน ================= */
@@ -949,10 +1082,12 @@
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 3px 8px rgba(220, 53, 69, 0.2);
     }
 
     .btn-add-holiday:hover {
       background-color: #B02A37;
+      box-shadow: 0 5px 12px rgba(220, 53, 69, 0.3);
     }
 
     .holiday-tags-list {
@@ -981,8 +1116,14 @@
       color: #C53030;
       font-weight: 700;
       cursor: pointer;
-      font-size: 13px;
+      font-size: 14px;
       line-height: 1;
+      padding: 0 3px;
+      border-radius: 50%;
+    }
+
+    .holiday-tag button:hover {
+      background-color: rgba(220, 53, 69, 0.14);
     }
 
     .schedule-panel {
@@ -1036,6 +1177,11 @@
       font-size: 12px;
       color: #5C473E;
       cursor: pointer;
+    }
+
+    .btn-view-all:hover {
+      border-color: var(--primary-brown);
+      background-color: #FAF6F3;
     }
 
     .btn-view-all.active-filter {
@@ -1114,6 +1260,12 @@
       font-weight: 500;
       cursor: pointer;
       white-space: nowrap;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.12);
+    }
+
+    .action-btn-sm:hover {
+      filter: brightness(0.92);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.18);
     }
 
     .btn-verify { background: #876B5E; color: #fff; }
@@ -1148,6 +1300,7 @@
       width: 90%;
       text-align: center;
       box-shadow: var(--shadow-card);
+      animation: popDown 0.2s ease-out;
     }
     .modal-box img {
       max-width: 100%;
@@ -1684,6 +1837,38 @@
     let bookings = JSON.parse(localStorage.getItem("23cut_bookings") || "[]");
     let shopHolidays = JSON.parse(localStorage.getItem("23cut_holidays") || "[]");
 
+    /* ================= ระบบ Ripple Effect ทุกครั้งที่คลิกปุ่ม ================= */
+    document.addEventListener("pointerdown", function (e) {
+      const target = e.target.closest("button:not(:disabled), .upload-dropzone, .badge[onclick]");
+      if (!target) return;
+
+      const rect = target.getBoundingClientRect();
+      const size = Math.max(rect.width, rect.height);
+      const x = e.clientX - rect.left - size / 2;
+      const y = e.clientY - rect.top - size / 2;
+
+      const ripple = document.createElement("span");
+      const isLightBg =
+        target.classList.contains("btn-cancel") ||
+        target.classList.contains("btn-logout") ||
+        target.classList.contains("btn-search-outline") ||
+        target.classList.contains("btn-cancel-queue-cust") ||
+        target.classList.contains("profile-icon-btn") ||
+        target.classList.contains("upload-dropzone") ||
+        (target.classList.contains("time-slot") && !target.classList.contains("selected")) ||
+        (target.classList.contains("role-btn") && !target.classList.contains("active")) ||
+        (target.classList.contains("btn-view-all") && !target.classList.contains("active-filter"));
+
+      ripple.className = isLightBg ? "ripple-wave dark" : "ripple-wave";
+      ripple.style.width = `${size}px`;
+      ripple.style.height = `${size}px`;
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+
+      target.appendChild(ripple);
+      ripple.addEventListener("animationend", () => ripple.remove());
+    });
+
     function showToast(title, message, type = "default", duration = 4500) {
       const container = document.getElementById("toastContainer");
       const toast = document.createElement("div");
@@ -1845,7 +2030,7 @@
       switchView("booking");
     }
 
-    /* ================= ระบบยืนยันเบอร์ 10 หลัก (แจ้งรหัส OTP บนหน้าจอเครื่องทันที) ================= */
+    /* ================= ระบบยืนยันเบอร์ 10 หลัก ================= */
     function handlePhoneInput(inputEl) {
       inputEl.value = inputEl.value.replace(/\D/g, "").slice(0, 10);
 
@@ -1880,7 +2065,6 @@
         return;
       }
 
-      // สุ่มรหัส OTP 6 หลัก
       generatedOtpCode = Math.floor(100000 + Math.random() * 900000).toString();
 
       document.getElementById("otpHintText").innerHTML =
@@ -1892,7 +2076,6 @@
       const btnSend = document.getElementById("btnSendOtp");
       btnSend.textContent = "ส่งรหัสอีกครั้ง";
 
-      // เด้งแจ้งเตือนรหัส OTP 6 หลักบนหน้าจอเครื่องทันที (แสดงนาน 10 วินาที)
       showToast(
         `💬 รหัส OTP สำหรับ ${phone}`,
         `รหัสยืนยันของคุณคือ: <strong style="font-size:16px; color:#2563EB; letter-spacing:2px;">${generatedOtpCode}</strong>`,
