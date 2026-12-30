@@ -1488,6 +1488,35 @@
         font-size: 11px;
       }
     }
+    .upload-btn-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.btn-qr-outline {
+  background-color: #FFFFFF;
+  color: var(--primary-brown);
+  border: 1.5px solid var(--primary-brown);
+  border-radius: 8px;
+  padding: 5px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-qr-outline:hover { background-color: #FAF6F3; }
+.qr-info-box {
+  background: #FAF6F3;
+  border: 1px solid #DFD4CC;
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+  color: #5C473E;
+  line-height: 1.5;
+  margin-bottom: 12px;
+}
   </style>
 </head>
 <body>
@@ -1642,7 +1671,10 @@
                   <img id="slipPreview" class="preview-img" style="display:none;" alt="สลิปโอนเงิน" />
                 </div>
                 <input type="file" id="slipInput" accept="image/*" style="display:none;" onchange="handleSlipUpload(event)" />
-                <button type="button" class="btn-upload-small" onclick="document.getElementById('slipInput').click()">อัปโหลด</button>
+                <div class="upload-btn-row">
+  <button type="button" class="btn-qr-outline" onclick="openQrModal()">ดู QR โอนเงิน</button>
+  <button type="button" class="btn-upload-small" onclick="document.getElementById('slipInput').click()">อัปโหลด</button>
+</div>
               </div>
             </div>
           </div>
@@ -1814,7 +1846,21 @@
       </div>
     </div>
   </div>
-
+<div class="modal-backdrop" id="qrModal" onclick="closeQrModal()">
+  <div class="modal-box" onclick="event.stopPropagation()">
+    <h3 style="font-size:16px; color: var(--text-dark);">สแกน QR เพื่อชำระเงิน</h3>
+    <p style="font-size:12px; color:#6B574E; margin-top:4px;">THAI QR PAYMENT / PromptPay (รับเงินได้จากทุกธนาคาร)</p>
+    <img src="qr.jpg.jpg" alt="QR Code โอนเงิน 23cut" style="max-height: 300px;" />
+    <div class="qr-info-box">
+      <strong>ชื่อ:</strong> นาย พชรพล วงศ์ประสิทธิ์<br>
+      <strong>บัญชี:</strong> xxx-x-x4171-x
+    </div>
+    <div class="modal-actions">
+      <a href="qr.jpg.jpg" download="23cut-qr-payment.jpg" class="btn-brown" style="padding: 9px 18px; text-decoration: none; display: inline-block;">บันทึกรูป QR</a>
+      <button type="button" class="btn-cancel" style="padding: 9px 22px;" onclick="closeQrModal()">ปิดหน้าต่าง</button>
+    </div>
+  </div>
+</div>
   <script>
     const OWNER_PIN = "2323";
     const SERVICE_PRICE = 150;
@@ -2573,6 +2619,12 @@
       renderOwnerDashboard(isShowingAllOwner);
       showToast("ลบรายการคิวแล้ว", "ลบข้อมูลนัดหมายออกจากระบบเรียบร้อย", "default");
     }
+    function openQrModal() {
+  document.getElementById("qrModal").classList.add("show");
+}
+function closeQrModal() {
+  document.getElementById("qrModal").classList.remove("show");
+}
   </script>
 </body>
 </html>
